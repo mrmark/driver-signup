@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive & Keep What's Yours | Low Commission E-Hailing</title>
+    <style>
+        /* Modern Reset & Base Typography */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #f8fafc;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --primary: #10b981; /* Emerald Green */
+            --primary-dark: #059669;
+            --danger: #ef4444; /* Uber/Corporate Red indicator */
+            --white: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --container-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding: 20px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--container-shadow);
+            overflow: hidden;
+        }
+
+        /* Header / Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--white);
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 11pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 20pt;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 11pt;
+        }
+
+        /* Main Content Padding */
+        .content {
+            padding: 25px 20px;
+        }
+
+        /* Value Proposition Bullet Points */
+        .usp-list {
+            margin-bottom: 30px;
+            list-style: none;
+        }
+
+        .usp-item {
+            display: table;
+            width: 100%;
+            margin-bottom: 14px;
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .usp-icon {
+            display: table-cell;
+            width: 30px;
+            font-size: 14pt;
+            vertical-align: middle;
+        }
+
+        .usp-text {
+            display: table-cell;
+            vertical-align: middle;
+            font-size: 10.5pt;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Financial Breakdown Section */
+        .math-section {
+            background: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 15px;
+            margin-bottom: 35px;
+        }
+
+        .math-title {
+            font-size: 12pt;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .math-subtitle {
+            font-size: 10pt;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Structural Comparison Grid Alternative (Tables for WeasyPrint compatibility) */
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .comp-table th {
+            font-size: 10pt;
+            font-weight: 700;
+            padding: 8px;
+            text-align: center;
+            background: #e2e8f0;
+            color: var(--text-dark);
+        }
+
+        .comp-table td {
+            padding: 10px 8px;
+            font-size: 10pt;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .label-cell {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .competitor-cell {
+            text-align: center;
+            color: var(--danger);
+            font-weight: 600;
+            background: rgba(239, 68, 68, 0.03);
+        }
+
+        .our-cell {
+            text-align: center;
+            color: var(--primary-dark);
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .total-row td {
+            font-size: 11pt;
+            font-weight: 800;
+            background: #f1f5f9;
+            border-top: 2px solid #cbd5e1;
+            padding: 12px 8px;
+        }
+
+        /* Dynamic Take-Home Highlight Box */
+        .profit-callout {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 11pt;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Onboarding Lead Form */
+        .form-section {
+            background: #ffffff;
+            border-top: 2px dashed #e2e8f0;
+            padding: 30px 20px 15px 20px;
+        }
+
+        .form-title {
+            font-size: 14pt;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .form-subtitle {
+            font-size: 10pt;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 9.5pt;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 10.5pt;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background-color: var(--white);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            font-size: 12pt;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+            margin-top: 25px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 8.5pt;
+            color: #94a3b8;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="hero">
+            <span class="tagline">Built Locally, For Local Drivers</span>
+            <h1>Stop Giving Away 25% of Your Hard Work</h1>
+            <p>Switch to the platform that treats you like a business partner, not numbers on an algorithm.</p>
+        </div>
+
+        <div class="content">
+            
+            <ul class="usp-list">
+                <li class="usp-item">
+                    <span class="usp-icon">💰</span>
+                    <span class="usp-text">Only 12% Commission (Keep more money per trip)</span>
+                </li>
+                <li class="usp-item">
+                    <span class="usp-icon">🇿🇦</span>
+                    <span class="usp-text">100% Local SA Tech Support (No faceless bots)</span>
+                </li>
+                <li class="usp-item">
+                    <span class="usp-icon">🔒</span>
+                    <span class="usp-text">Fair Account Reviews (No unfair automatic deactivations)</span>
+                </li>
+            </ul>
+
+            <div class="math-section">
+                <div class="math-title">The Math Proves It</div>
+                <div class="math-subtitle">Based on 100 Trips (Average R100 per trip)</div>
+                
+                <table class="comp-table">
+                    <thead>
+                        <tr>
+                            <th>Expense Line</th>
+                            <th style="width: 28%;">Big Apps (25%)</th>
+                            <th style="width: 28%;">Our App (12%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="label-cell">Gross Earnings</td>
+                            <td class="competitor-cell">R10,000</td>
+                            <td class="our-cell">R10,000</td>
+                        </tr>
+                        <tr>
+                            <td class="label-cell">Platform Commission</td>
+                            <td class="competitor-cell">-R2,500</td>
+                            <td class="our-cell" style="font-weight:800; background:rgba(16,185,129,0.15);">-R1,200</td>
+                        </tr>
+                        <tr>
+                            <td class="label-cell">Estimated Fuel Costs</td>
+                            <td class="competitor-cell">-R2,250</td>
+                            <td class="our-cell">-R2,250</td>
+                        </tr>
+                        <tr>
+                            <td class="label-cell">Car Rent/Instalment</td>
+                            <td class="competitor-cell">-R2,250</td>
+                            <td class="our-cell">-R2,250</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td class="label-cell" style="color:var(--text-dark);">YOUR TAKE HOME</td>
+                            <td class="competitor-cell" style="font-size:12pt;">R3,000</td>
+                            <td class="our-cell" style="font-size:13pt; background:rgba(16,185,129,0.2);">R4,300</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="profit-out-container">
+                    <div class="profit-callout">
+                        🎉 You Pocket an Extra R1,300 Pure Profit Every Week!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="form-section">
+            <div class="form-title">Secure Your Launch Spot</div>
+            <div class="form-subtitle">Fill in your details below. Our team will contact you within 24 hours to schedule your physical onboarding.</div>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Full Name & Surname</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="e.g. Sipho Ndlovu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. 082 123 4567" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">Operating City</label>
+                    <select id="city" name="city" required>
+                        <option value="" disabled selected>Select your city</option>
+                        <option value="durban">Durban</option>
+                        <option value="johannesburg">Johannesburg</option>
+                        <option value="capetown">Cape Town</option>
+                        <option value="pretoria">Pretoria</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicle">Vehicle Model & Year</label>
+                    <input type="text" id="vehicle" name="vehicle" placeholder="e.g. Toyota Corolla 2018" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="documents">Do you have a valid PrDP?</label>
+                    <select id="documents" name="documents" required>
+                        <option value="" disabled selected>Please select</option>
+                        <option value="yes">Yes, I have a valid PrDP</option>
+                        <option value="expired">Yes, but it needs renewal</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Apply to Join Platform</button>
+            </form>
+
+            <div class="footer-note">
+                🔒 Your personal information is securely protected under POPIA guidelines.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
